@@ -7,4 +7,6 @@ An 18-slide website version of the *Virechanopaga Dravyas* PowerPoint. Open `ind
 - Full-screen button: present
 - Link to a slide directly: `index.html#slide-5`
 
+A PDF copy for submission is in `Virechanopaga_Gana.pdf` (18 pages, 16:9).
+
 Images are in `assets/img/`. All of them come from the original deck.
