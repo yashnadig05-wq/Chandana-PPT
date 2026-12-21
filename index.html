@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virechanopaga Gana</title>
+<meta name="claude:search" content="A web slide presentation on Virechanopaga Gana, the ten Ayurvedic drugs from Charaka Sutrasthana 4/13 that support purgation (Virechana). Each of the 18 slides is navigated with arrow keys, swipes or buttons, and each drug slide pairs a plant photograph with its Rasa, Virya, Vipaka, Guna, Dosha karma and Action. Deep leaf green, ivory and turmeric colours; also called a deck, PPT or lecture slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f1e4,#0f1710);--ink:light-dark(#1b2a1e,#ece5d2);--mute:light-dark(#56665a,#a8b2a2);
+  --card:light-dark(#fffdf7,#172219);--line:light-dark(#ddd3bd,#2a3a2c);
+  --leaf:#1f3d2b;--leaf2:#2c5a3d;--onleaf:#f4ecd6;--sun:#e2a136;--sunsoft:light-dark(#f8e7c4,#3a2f17);
+  --head:"Marcellus",Georgia,serif;--body:"Mukta",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0}
+em{font-style:italic}
+b,strong{font-weight:700}
+
+/* deck: native horizontal scroller, one snap child per slide */
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;position:relative}
+.pad{max-width:1240px;margin:0 auto;padding:clamp(28px,6vh,72px) clamp(18px,4vw,56px) 104px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.kick{color:var(--leaf2);font-weight:600;font-size:15px;margin:0 0 10px}
+:root[data-theme=dark] .kick{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kick{color:var(--sun)}}
+.h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:clamp(16px,3vh,32px)}
+
+/* title */
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:var(--leaf);color:var(--onleaf)}
+.cover .txt{padding:clamp(28px,7vw,96px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.cover h1{font-size:clamp(34px,4.5vw,86px);letter-spacing:.01em}
+.cover .sub{font-size:clamp(17px,1.6vw,21px);color:#d9cfb4;max-width:30em;font-family:"Tiro Devanagari Sanskrit",var(--body);line-height:1.6}
+.cover .sub small{display:block;font-family:var(--body);color:var(--sun);font-size:15px;margin-top:6px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:4px;background:var(--leaf);height:100%;overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic img:first-child{grid-column:span 2;grid-row:span 2}
+.cover .rule{width:84px;height:4px;background:var(--sun);border-radius:2px}
+
+/* agenda */
+.agenda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.agenda button{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 26px 30px;display:flex;flex-direction:column;gap:22px;transition:transform .25s,box-shadow .25s}
+.agenda button:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px #1f3d2b88}
+.agenda button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.agenda .art{height:clamp(130px,24vh,210px);display:flex;align-items:flex-end;justify-content:center;background:var(--sunsoft);border-radius:16px;padding:16px}
+.agenda .art img{max-height:100%;width:auto}
+.agenda span{font-size:clamp(19px,1.8vw,23px);font-weight:600;line-height:1.3}
+.agenda i{font-style:normal;color:var(--mute);font-size:15px}
+.doodle{mix-blend-mode:multiply}
+:root[data-theme=dark] .doodle{filter:invert(1);mix-blend-mode:screen}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .doodle{filter:invert(1);mix-blend-mode:screen}}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:center}
+.block{margin-bottom:22px}
+.block h3{font-family:var(--body);font-weight:700;font-size:20px;color:var(--leaf2);margin-bottom:8px}
+:root[data-theme=dark] .block h3{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .block h3{color:var(--sun)}}
+.block p{margin:0 0 8px}
+.block ul{margin:0;padding-left:1.2em}.block li{margin:0 0 6px}.block li::marker{color:var(--sun)}
+.frame{background:#fff;border-radius:26px;padding:clamp(10px,2vw,24px);box-shadow:0 26px 60px -30px #1f3d2b99}
+.frame img{width:100%;border-radius:14px}
+
+/* list */
+.shloka{background:var(--leaf);color:var(--onleaf);border-radius:18px;padding:18px 24px;font-family:"Tiro Devanagari Sanskrit",serif;font-size:clamp(17px,1.7vw,21px);line-height:1.7;margin-bottom:18px}
+.shloka b{font-family:var(--body);color:var(--sun);font-weight:600;white-space:nowrap}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:16px}
+th{background:var(--sunsoft);text-align:left;font-weight:700;padding:10px 14px}
+td{padding:6px 14px;border-top:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .2s}
+tbody tr:hover{background:var(--sunsoft)}
+td.n{color:var(--mute);width:3.5em}
+.dn{display:flex;align-items:center;gap:12px;font-weight:600}
+.dn img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+td.l{font-style:italic}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.4em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;white-space:normal;font-style:normal;color:var(--mute);font-weight:400}.stack tr+tr{border-top:1px solid var(--line)}td.n{width:auto}}
+
+/* drug slides */
+.drug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);height:100%}
+.drug.flip .ph{order:2}
+.ph{position:relative;overflow:hidden;background:var(--leaf)}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s ease}
+.slide.on .ph img{transform:scale(1)}
+.ph figcaption{position:absolute;left:18px;bottom:78px;background:#0f1d14cc;color:#f4ecd6;padding:8px 14px;border-radius:999px;font-size:15px;backdrop-filter:blur(6px)}
+.ph figcaption i{color:#f3c66d}
+.dt{padding:clamp(26px,5vh,64px) clamp(20px,4vw,64px) 100px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
+.dt .h2{margin-bottom:8px}
+.latin{font-size:19px;color:var(--mute);margin:0 0 22px}
+.latin i{color:var(--ink)}
+.latin .part{display:inline-block;margin-left:8px;background:var(--sunsoft);color:var(--ink);font-size:14px;padding:2px 12px;border-radius:999px;vertical-align:2px}
+.props{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.props div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.props dt{font-size:14px;color:var(--mute);font-weight:500}
+.props dd{margin:0;font-size:clamp(18px,1.6vw,22px);font-weight:600;line-height:1.3}
+.props .wide{grid-column:1/-1}
+.props .act{grid-column:1/-1;background:var(--leaf);border-color:var(--leaf);color:var(--onleaf)}
+.props .act dt{color:var(--sun)}
+.props .act dd{font-weight:500}
+
+/* mechanism */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative;margin-bottom:22px}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:3px;background:linear-gradient(90deg,var(--sun),var(--leaf2))}
+.step{position:relative}
+.step .dot{width:48px;height:48px;border-radius:50%;background:var(--leaf);color:var(--onleaf);display:grid;place-items:center;font:22px var(--head);border:4px solid var(--bg);margin-bottom:12px;box-shadow:0 0 0 2px var(--sun)}
+.step .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;height:calc(100% - 60px)}
+.step h3{font-family:var(--body);font-weight:700;font-size:18px;line-height:1.3;margin-bottom:8px}
+.step p{margin:0;font-size:16px}
+.final{background:var(--leaf);color:var(--onleaf);border-radius:20px;padding:22px 28px;font-size:clamp(18px,1.9vw,23px);display:flex;align-items:center;gap:20px}
+.final svg{flex:none}
+.final mark{background:none;color:var(--sun);font-weight:600}
+
+/* discussion */
+.dhead{display:flex;align-items:flex-end;gap:18px;margin-bottom:clamp(16px,3vh,30px)}
+.dhead .h2{margin:0}
+.dhead img{height:clamp(70px,12vh,110px);width:auto}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.col{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px 26px;position:relative}
+.col .num{font:40px/1 var(--head);color:var(--sun);margin-bottom:10px}
+.col h3{font-family:var(--body);font-weight:700;font-size:20px;margin-bottom:8px}
+.col p{margin:0}
+
+/* conclusion */
+.concl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:center}
+.concl p{font-size:clamp(20px,2.2vw,28px);line-height:1.45;margin:0 0 18px}
+.concl p:first-of-type{border-left:5px solid var(--sun);padding-left:22px}
+.concl p:last-of-type{padding-left:27px}
+.concl figure{margin:0;position:relative}
+.concl figure img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px #1f3d2b}
+.concl figcaption{position:absolute;left:16px;bottom:16px;background:#0f1d14cc;color:#f4ecd6;padding:6px 14px;border-radius:999px;font-size:15px}
+
+/* end */
+.end{background:var(--leaf);color:var(--onleaf);display:grid;grid-template-rows:1fr auto}
+.end .txt{display:grid;place-items:center;text-align:center;padding:40px 20px}
+.end h2{font-size:clamp(60px,11vw,150px)}
+.end .rule{width:96px;height:4px;background:var(--sun);border-radius:2px;margin:22px auto 0}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;height:clamp(90px,22vh,200px);margin-bottom:76px}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* chrome */
+.bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 clamp(10px,2vw,22px);z-index:5;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px -10px #0006}
+.bar button:hover{background:var(--sunsoft)}
+.bar button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.bar button:disabled{opacity:.4;cursor:default}
+.count{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-variant-numeric:tabular-nums;box-shadow:0 6px 18px -10px #0006}
+.grow{flex:1}
+.prog{position:fixed;top:0;left:0;height:4px;background:var(--sun);z-index:6;transition:width .35s}
+.ov{position:fixed;inset:0;background:#0b140dcc;backdrop-filter:blur(6px);z-index:8;display:none;overflow-y:auto;padding:30px clamp(14px,4vw,50px)}
+.ov.open{display:block}
+.ov .in{max-width:1100px;margin:0 auto}
+.ov h2{color:#f4ecd6;font-size:30px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.ov h2 button{font:16px var(--body);background:#f4ecd6;color:#1b2a1e;border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
+.ov ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ov li button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent}
+.ov li button[aria-current=true]{border-color:var(--sun)}
+.ov li button:focus-visible{outline:3px solid var(--sun)}
+.ov li img,.ov li .ph0{height:100px;width:100%;object-fit:cover;background:var(--leaf)}
+.ov li span{padding:8px 12px;font-size:15px}
+.ov li b{color:var(--mute);font-weight:500;margin-right:6px}
+
+/* entrance motion */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.slide.on .rise{opacity:1;transform:none}
+.slide.on .rise:nth-child(2){transition-delay:.08s}.slide.on .rise:nth-child(3){transition-delay:.16s}.slide.on .rise:nth-child(4){transition-delay:.24s}.slide.on .rise:nth-child(5){transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.ph img{transform:none;transition:none}.deck{scroll-behavior:auto}.agenda button{transition:none}}
+
+/* small screens */
+@media(max-width:860px){
+  .cover,.drug,.intro,.concl{grid-template-columns:minmax(0,1fr)}
+  .cover{grid-template-rows:minmax(0,42%) auto;overflow-y:auto}
+  .cover .mosaic{order:-1}
+  .cover .txt{padding:28px 22px 100px}
+  .drug{height:auto;min-height:100%;grid-template-rows:auto 1fr}
+  .drug.flip .ph{order:0}
+  .ph{height:42vh}
+  .ph figcaption{bottom:16px}
+  .bar{background:linear-gradient(#0000,var(--bg) 55%)}
+  .cover .txt,.end{position:relative}
+  .dt{overflow:visible;padding-top:24px}
+  .agenda,.cols{grid-template-columns:minmax(0,1fr)}
+  .agenda button{flex-direction:row;align-items:center;padding:14px}
+  .agenda .art{height:96px;width:96px;flex:none;padding:8px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps::before{left:23px;right:auto;top:10px;bottom:10px;width:3px;height:auto;background:linear-gradient(180deg,var(--sun),var(--leaf2))}
+  .step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px}
+  .step .box{height:auto}
+  .concl figure img{aspect-ratio:16/10}
+  .final{flex-direction:column;align-items:flex-start}
+  .strip{grid-template-columns:repeat(5,minmax(0,1fr));height:auto;grid-auto-rows:70px}
+}
+@media(max-width:520px){.props{grid-template-columns:minmax(0,1fr)}.count{display:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<main class="deck" id="deck" aria-roledescription="slide deck">
+
+<!-- 1 -->
+<section class="slide" data-title="Virechanopaga Gana" aria-label="Slide 1">
+  <div class="cover" style="height:100%">
+    <div class="txt">
+      <div class="rule rise"></div>
+      <h1 class="rise">VIRECHANOPAGA<br>GANA</h1>
+    </div>
+    <div class="mosaic" aria-hidden="true">
+      <img src="assets/img/draksha.jpg" alt=""><img src="assets/img/amalaki.jpg" alt=""><img src="assets/img/badara.jpg" alt=""><img src="assets/img/pilu.jpg" alt=""><img src="assets/img/vibhitaki.jpg" alt=""><img src="assets/img/karkandhu.jpg" alt=""><img src="assets/img/abhaya.jpg" alt=""><img src="assets/img/kuvala.jpg" alt=""><img src="assets/img/parushaka.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="What will we discuss today?" aria-label="Slide 2">
+  <div class="pad">
+    <h2 class="h2 rise">WHAT WILL WE DISCUSS TODAY?</h2>
+    <div class="agenda rise">
+      <button data-go="3"><div class="art"><img class="doodle" src="assets/img/doodle-think.png" alt=""></div><span>What are the Virechanopaga ?</span></button>
+      <button data-go="5"><div class="art"><img class="doodle" src="assets/img/doodle-read.png" alt=""></div><span>Properties of Virechanopaga.</span></button>
+      <button data-go="15"><div class="art"><img class="doodle" src="assets/img/doodle-idea.png" alt=""></div><span>Mechanism of action of Virechopaga</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Introduction" aria-label="Slide 3">
+  <div class="pad">
+    <div class="intro">
+      <div>
+        <p class="kick rise">Introduction</p>
+        <h2 class="h2 rise">Virechaopaga</h2>
+        <div class="block rise">
+          <h3>Understanding the Upaga:</h3>
+          <p>- The medicines which help the chief/main drugs to approach their targeted functions are said to be the <em>“Upaga”</em>.</p>
+          <p>- The chapter from Ch.Su called Shat Virechana Shatashirya has various drug combinations in the group of 10 medicines each. These combinations are called as <em>“Gana”</em>.</p>
+        </div>
+        <div class="block rise">
+          <h3>Understanding the Virechaka Drugs.</h3>
+          <ul>
+            <li>The Drugs which carry out the procedure of Virechana are called as Virechaka Dravyas.</li>
+            <li>These drugs mainly consist the properties like Ushna, Tikshana, Sukshma, Vyavayi, Vikasi.</li>
+            <li>Panchabhautika composition of Prithvi &amp; Jala Mahabhuta.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="frame rise"><img src="assets/img/virechana.jpg" alt="Illustration of a figure seated on a toilet, representing Virechana (purgation)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="List of Virechanopaga Dravyas" aria-label="Slide 4">
+  <div class="pad">
+    <h2 class="h2 rise" style="margin-bottom:16px">LIST OF VIRECHANOPAGA DRAVYAS</h2>
+    <p class="shloka rise" lang="sa">द्राक्षा काश्मर्य परूषकाभयामलक बिभीतक कुवल बदर कर्कन्धु पीलूनीति दशेमानि विरेचनोपगानि भवन्ति <b>- Ch.Su. 4/13</b></p>
+    <div class="rise">
+      <table class="stack">
+        <thead><tr><th>Sr. no</th><th>Drugs</th><th>Latin name</th><th>Part used</th></tr></thead>
+        <tbody><tr data-go="5" tabindex="0"><td class="n" data-l="Sr. no">1</td><td data-l="Drugs"><span class="dn"><img src="assets/img/draksha.jpg" alt="">Draksha</span></td><td class="l" data-l="Latin name">Vitis vinifera Linn.</td><td data-l="Part used">Fruit</td></tr><tr data-go="6" tabindex="0"><td class="n" data-l="Sr. no">2</td><td data-l="Drugs"><span class="dn"><img src="assets/img/gambhari.jpg" alt="">Gambhari</span></td><td class="l" data-l="Latin name">Gmelina arborea Linn.</td><td data-l="Part used">Fruit, root</td></tr><tr data-go="7" tabindex="0"><td class="n" data-l="Sr. no">3</td><td data-l="Drugs"><span class="dn"><img src="assets/img/parushaka.jpg" alt="">Parushaka</span></td><td class="l" data-l="Latin name">Grewia asiatica Linn.</td><td data-l="Part used">Fruit</td></tr><tr data-go="8" tabindex="0"><td class="n" data-l="Sr. no">4</td><td data-l="Drugs"><span class="dn"><img src="assets/img/abhaya.jpg" alt="">Abhaya</span></td><td class="l" data-l="Latin name">Terminalia chebula Retz</td><td data-l="Part used">Fruit</td></tr><tr data-go="9" tabindex="0"><td class="n" data-l="Sr. no">5</td><td data-l="Drugs"><span class="dn"><img src="assets/img/amalaki.jpg" alt="">Amlaki</span></td><td class="l" data-l="Latin name">Emblica officinarum Linn.</td><td data-l="Part used">Fruit</td></tr><tr data-go="10" tabindex="0"><td class="n" data-l="Sr. no">6</td><td data-l="Drugs"><span class="dn"><img src="assets/img/vibhitaki.jpg" alt="">Vibhitaki</span></td><td class="l" data-l="Latin name">Terminalia bellirica Roxb</td><td data-l="Part used">Fruit, seeds</td></tr><tr data-go="11" tabindex="0"><td class="n" data-l="Sr. no">7</td><td data-l="Drugs"><span class="dn"><img src="assets/img/kuvala.jpg" alt="">Kuvala</span></td><td class="l" data-l="Latin name">Zizyphus sp.</td><td data-l="Part used">Fruit</td></tr><tr data-go="12" tabindex="0"><td class="n" data-l="Sr. no">8</td><td data-l="Drugs"><span class="dn"><img src="assets/img/badara.jpg" alt="">Badara</span></td><td class="l" data-l="Latin name">Ziziphus mauritiana Lam.</td><td data-l="Part used">Fruit, roots, leaves</td></tr><tr data-go="13" tabindex="0"><td class="n" data-l="Sr. no">9</td><td data-l="Drugs"><span class="dn"><img src="assets/img/karkandhu.jpg" alt="">Karkandhu</span></td><td class="l" data-l="Latin name">Ziziphus nummularia (Burm.f.) W.&amp;A</td><td data-l="Part used">Fruit</td></tr><tr data-go="14" tabindex="0"><td class="n" data-l="Sr. no">10</td><td data-l="Drugs"><span class="dn"><img src="assets/img/pilu.jpg" alt="">Pilu</span></td><td class="l" data-l="Latin name">Salvadora persica Linn.</td><td data-l="Part used">Fruit</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Draksha" aria-label="Slide 5">
+  <div class="drug">
+    <figure class="ph" style="margin:0"><img src="assets/img/draksha.jpg" alt="Draksha plant" style="object-position:center"><figcaption><i>Vitis vinifera Linn.</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 1 of 10 &middot; Part used: Fruit</p>
+      <h2 class="h2 rise">Draksha</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>Madhura</dd></div><div><dt>Virya</dt><dd>Sheeta</dd></div><div><dt>Vipaka</dt><dd>Madhura</dd></div><div><dt>Guna</dt><dd>Guru ,snigdha</dd></div><div class=wide><dt>Dosha karma</dt><dd>Balances Vata and pitta</dd></div><div class="act"><dt>Action</dt><dd>Purgative, anti flatulent, digestive, carminative, nutritious, complexion enhancer,etc</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Gambhari / Kashmarya" aria-label="Slide 6">
+  <div class="drug flip">
+    <figure class="ph" style="margin:0"><img src="assets/img/gambhari.jpg" alt="Gambhari / Kashmarya plant" style="object-position:center top"><figcaption><i>Gmelina arborea Linn.</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 2 of 10 &middot; Part used: Fruit, root</p>
+      <h2 class="h2 rise">Gambhari / Kashmarya</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>tikta , kashaya</dd></div><div><dt>Virya</dt><dd>Ushna</dd></div><div><dt>Vipaka</dt><dd>katu</dd></div><div><dt>Guna</dt><dd>Laghu,Ruksha</dd></div><div class=wide><dt>Dosha karma</dt><dd>Balances vata and pitta</dd></div><div class="act"><dt>Action</dt><dd>Coolant, laxative, energizer, anti inflammatory, stabilizeretc</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Parushaka" aria-label="Slide 7">
+  <div class="drug">
+    <figure class="ph" style="margin:0"><img src="assets/img/parushaka.jpg" alt="Parushaka plant" style="object-position:center top"><figcaption><i>Grewia asiatica Linn.</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 3 of 10 &middot; Part used: Fruit</p>
+      <h2 class="h2 rise">Parushaka</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>Kashaya/ Tikta</dd></div><div><dt>Virya</dt><dd>Sheeta</dd></div><div><dt>Vipaka</dt><dd>Madhura</dd></div><div><dt>Guna</dt><dd>Guru, snigdha</dd></div><div class=wide><dt>Dosha karma</dt><dd>Pittakara ,vatahara</dd></div><div class="act"><dt>Action</dt><dd>Mild laxative, nutritive, coolant, bulk enhancer etc.</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Abhaya" aria-label="Slide 8">
+  <div class="drug flip">
+    <figure class="ph" style="margin:0"><img src="assets/img/abhaya.jpg" alt="Abhaya plant" style="object-position:center"><figcaption><i>Terminalia chebula Retz</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 4 of 10 &middot; Part used: Fruit</p>
+      <h2 class="h2 rise">Abhaya</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>Kashaya pradhan , pancharasa</dd></div><div><dt>Virya</dt><dd>Ushna</dd></div><div><dt>Vipaka</dt><dd>Madhura</dd></div><div><dt>Guna</dt><dd>Laghu,Ruksha</dd></div><div class=wide><dt>Dosha karma</dt><dd>Tridoshahara</dd></div><div class="act"><dt>Action</dt><dd>Anti flatulent, carminative, scraping, eye tonic, laxative etc.</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Amalaki" aria-label="Slide 9">
+  <div class="drug">
+    <figure class="ph" style="margin:0"><img src="assets/img/amalaki.jpg" alt="Amalaki plant" style="object-position:center"><figcaption><i>Emblica officinarum Linn.</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 5 of 10 &middot; Part used: Fruit</p>
+      <h2 class="h2 rise">Amalaki</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>Amla Pradhan</dd></div><div><dt>Virya</dt><dd>Sheeta</dd></div><div><dt>Vipaka</dt><dd>Madhura</dd></div><div><dt>Guna</dt><dd>Laghu,Ruksha</dd></div><div class=wide><dt>Dosha karma</dt><dd>Tridoshahara</dd></div><div class="act"><dt>Action</dt><dd>Rejuvinative, eye tonic, energizer, stabilizer, antioxidant,hemetenicetc</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Vibhitaki" aria-label="Slide 10">
+  <div class="drug flip">
+    <figure class="ph" style="margin:0"><img src="assets/img/vibhitaki.jpg" alt="Vibhitaki plant" style="object-position:center"><figcaption><i>Terminalia bellirica Roxb</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 6 of 10 &middot; Part used: Fruit, seeds</p>
+      <h2 class="h2 rise">Vibhitaki</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>Kashaya</dd></div><div><dt>Virya</dt><dd>Ushna</dd></div><div><dt>Vipaka</dt><dd>Madhura</dd></div><div><dt>Guna</dt><dd>Laghu,Ruksha</dd></div><div class=wide><dt>Dosha karma</dt><dd>tridoshahara</dd></div><div class="act"><dt>Action</dt><dd>Digestive, stimulant, eye tonic, anti spasmodic, carminative etc.</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Kuvala" aria-label="Slide 11">
+  <div class="drug">
+    <figure class="ph" style="margin:0"><img src="assets/img/kuvala.jpg" alt="Kuvala plant" style="object-position:center"><figcaption><i>Zizyphus sp.</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 7 of 10 &middot; Part used: Fruit</p>
+      <h2 class="h2 rise">Kuvala</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>Madhura/ Amla/Kashaya</dd></div><div><dt>Virya</dt><dd>Sheeta</dd></div><div><dt>Vipaka</dt><dd>Madhura</dd></div><div><dt>Guna</dt><dd>picchila ,Guru</dd></div><div class=wide><dt>Dosha karma</dt><dd>Balances vata and pitta</dd></div><div class="act"><dt>Action</dt><dd>Anti inflammatory, digestive, nutritive, mild laxative, etc.</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Badara" aria-label="Slide 12">
+  <div class="drug flip">
+    <figure class="ph" style="margin:0"><img src="assets/img/badara.jpg" alt="Badara plant" style="object-position:center"><figcaption><i>Ziziphus mauritiana Lam.</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 8 of 10 &middot; Part used: Fruit, roots, leaves</p>
+      <h2 class="h2 rise">Badara</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>Madhura/Amla/Kashaya</dd></div><div><dt>Virya</dt><dd>Sheeta</dd></div><div><dt>Vipaka</dt><dd>Madhura</dd></div><div><dt>Guna</dt><dd>picchila ,Guru</dd></div><div class=wide><dt>Dosha karma</dt><dd>vata-Pittahara</dd></div><div class="act"><dt>Action</dt><dd>Mild laxative, anti spasmodic, anti inflammatory, digestive, nutritive etc.</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Karkandhu" aria-label="Slide 13">
+  <div class="drug">
+    <figure class="ph" style="margin:0"><img src="assets/img/karkandhu.jpg" alt="Karkandhu plant" style="object-position:center"><figcaption><i>Ziziphus nummularia (Burm.f.) W.&amp;A</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 9 of 10 &middot; Part used: Fruit</p>
+      <h2 class="h2 rise">Karkandhu</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>Madhura/ Amla/Kashaya</dd></div><div><dt>Virya</dt><dd>Sheeta</dd></div><div><dt>Vipaka</dt><dd>Madhura</dd></div><div><dt>Guna</dt><dd>Laghu,Snigdha</dd></div><div class=wide><dt>Dosha karma</dt><dd>vata-Pittahara</dd></div><div class="act"><dt>Action</dt><dd>Anti inflammatory, energizer,anti flatulent, instant nourisher etc.</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="Pilu" aria-label="Slide 14">
+  <div class="drug flip">
+    <figure class="ph" style="margin:0"><img src="assets/img/pilu.jpg" alt="Pilu plant" style="object-position:center"><figcaption><i>Salvadora persica Linn.</i></figcaption></figure>
+    <div class="dt">
+      <p class="kick rise">Virechanopaga dravya 10 of 10 &middot; Part used: Fruit</p>
+      <h2 class="h2 rise">Pilu</h2>
+      <dl class="props rise"><div><dt>Rasa</dt><dd>Tikta/Madhura</dd></div><div><dt>Virya</dt><dd>Ushna</dd></div><div><dt>Vipaka</dt><dd>katu</dd></div><div><dt>Guna</dt><dd>Laghu,snigdha</dd></div><div class=wide><dt>Dosha karma</dt><dd>Kapha-Vatahara</dd></div><div class="act"><dt>Action</dt><dd>Laxative, expectorant, scraping, anti tussive,instant energizer,etc</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Mechanism of action" aria-label="Slide 15">
+  <div class="pad">
+    <h2 class="h2 rise">Mechanism of action</h2>
+    <div class="steps rise">
+      <div class="step"><div class="dot">1</div><div class="box"><h3>1. Ushna and Teekshna Guna:</h3><p>Cause <em>Vishyandana</em> (liquefaction) of Doshas and break down Dosha-Mala, facilitating their movement towards Kostha.</p></div></div>
+      <div class="step"><div class="dot">2</div><div class="box"><h3>2. Sukshma and Vyavayee Guna:</h3><p>Penetrate microchannels (<em>Srotas</em>), spread rapidly throughout the body and initiate action even before digestion.</p></div></div>
+      <div class="step"><div class="dot">3</div><div class="box"><h3>3. Vikashi Guna and Veerya:</h3><p>Loosen the bond between Dosha and Dhatu (<em>Dhatu Shaithilya</em>) and facilitate absorption and transportation through Hridaya, Dashadhamani and Sukshma Srotas.</p></div></div>
+      <div class="step"><div class="dot">4</div><div class="box"><h3>4. Adhobhagahara Prabhava and Prithvi-Jala Mahabhuta:</h3><p>Promote downward movement of Doshas and their expulsion through the anal route.</p></div></div>
+    </div>
+    <p class="final rise"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="#e2a136" stroke-width="2"/><path d="M22 11v20m-8-8 8 8 8-8" fill="none" stroke="#e2a136" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Virechana drugs mobilise Doshas from <mark>Shakha</mark> to <mark>Kostha</mark> and eliminate them through <mark>Adhobhaga</mark>.</span></p>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="Discussion" aria-label="Slide 16">
+  <div class="pad">
+    <div class="dhead rise"><h2 class="h2">Discussion</h2><img class="doodle" src="assets/img/doodle-notes.png" alt=""></div>
+    <div class="cols">
+      <div class="col rise"><div class="num">1</div><h3>Mode of Action:</h3><p>Due to the dominance of <em>Madhura Rasa, Madhura Vipaka, Sheeta Virya</em> and <em>Prithvi-Jala Mahabhuta</em>, Virechanopaga drugs may facilitate downward movement of Doshas and Malas at the <em>Mahasrotas/Koshtha</em> level, supporting their elimination.</p></div>
+      <div class="col rise"><div class="num">2</div><h3>Supportive Action and Formulation:</h3><p>Virechanopaga drugs may maintain body strength, reduce discomfort caused by Virechaka drugs and support controlled elimination of Doshas. <em>Swarasa</em> is the most commonly used formulation, indicating the importance of Prithvi and Jala Mahabhutas.</p></div>
+      <div class="col rise"><div class="num">3</div><h3>Research Importance:</h3><p>Virechanopaga drugs mentioned in the 4th chapter of Charaka Sutrasthana are less explored. These drugs may enhance the action and efficiency of the chief Virechana drugs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="Conclusion" aria-label="Slide 17">
+  <div class="pad">
+    <div class="concl">
+      <div>
+        <div class="dhead rise"><h2 class="h2">Conclusion</h2><img class="doodle" src="assets/img/doodle-stars.png" alt=""></div>
+        <p class="rise">Virechanopaga Dravyas support and enhance the action of Virechaka drugs through their predominant Madhura Rasa, Madhura Vipaka and Sheeta Virya.</p>
+        <p class="rise">Amalaki is the most commonly used drug, with Swarasa being the preferred formulation.</p>
+      </div>
+      <figure class="rise"><img src="assets/img/amalaki.jpg" alt="Amalaki fruits on the branch"><figcaption>Amalaki</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="The End" aria-label="Slide 18">
+  <div class="end" style="min-height:100%">
+    <div class="txt"><div><h2 class="rise">The End</h2><div class="rule rise"></div></div></div>
+    <div class="strip" aria-hidden="true"><img src="assets/img/draksha.jpg" alt=""><img src="assets/img/gambhari.jpg" alt=""><img src="assets/img/parushaka.jpg" alt=""><img src="assets/img/abhaya.jpg" alt=""><img src="assets/img/amalaki.jpg" alt=""><img src="assets/img/vibhitaki.jpg" alt=""><img src="assets/img/kuvala.jpg" alt=""><img src="assets/img/badara.jpg" alt=""><img src="assets/img/karkandhu.jpg" alt=""><img src="assets/img/pilu.jpg" alt=""></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="next" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <span class="count" id="count" aria-live="polite">1 / 18</span>
+  <span class="grow"></span>
+  <button id="grid" aria-label="All slides"><svg width="18" height="18" viewBox="0 0 18 18"><g fill="currentColor"><rect x="1" y="1" width="7" height="7" rx="1.5"/><rect x="10" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="10" width="7" height="7" rx="1.5"/><rect x="10" y="10" width="7" height="7" rx="1.5"/></g></svg></button>
+  <button id="fs" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M1.5 6V1.5H6M12 1.5h4.5V6M16.5 12v4.5H12M6 16.5H1.5V12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</nav>
+
+<div class="ov" id="ov" role="dialog" aria-label="All slides">
+  <div class="in"><h2>All slides <button id="ovx">Close</button></h2><ol id="ovlist"></ol></div>
+</div>
+
+<script>
+{
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const N = slides.length;
+  const prog = document.getElementById('prog'), count = document.getElementById('count');
+  const prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+  const ov = document.getElementById('ov'), ovlist = document.getElementById('ovlist');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = -1;
+
+  const go = (i, smooth = true) => {
+    i = Math.max(0, Math.min(N - 1, i));
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    mark(i);
+  };
+  const mark = i => {
+    if (i === cur) return;
+    cur = i;
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    prog.style.width = ((i + 1) / N * 100) + '%';
+    count.textContent = (i + 1) + ' / ' + N;
+    prevB.disabled = i === 0; nextB.disabled = i === N - 1;
+    try { history.replaceState(null, '', '#slide-' + (i + 1)); } catch (e) {}
+    ovlist.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', k === i));
+  };
+
+  let raf = 0;
+  deck.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => mark(Math.round(deck.scrollLeft / deck.clientWidth)));
+  }, { passive: true });
+  addEventListener('resize', () => deck.scrollTo({ left: cur * deck.clientWidth }));
+
+  prevB.addEventListener('click', () => go(cur - 1));
+  nextB.addEventListener('click', () => go(cur + 1));
+  document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => go(+el.dataset.go - 1)));
+
+  const openOv = () => { ov.classList.add('open'); ovlist.querySelector('[aria-current=true]')?.focus(); };
+  const closeOv = () => ov.classList.remove('open');
+  document.getElementById('grid').addEventListener('click', openOv);
+  document.getElementById('ovx').addEventListener('click', closeOv);
+  ov.addEventListener('click', e => { if (e.target === ov) closeOv(); });
+  ovlist.innerHTML = slides.map((s, k) => {
+    const img = s.querySelector('img:not(.doodle)');
+    const t = s.dataset.title.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    return '<li><button data-i="' + k + '">' + (img ? '<img src="' + img.getAttribute('src') + '" alt="">' : '<div class="ph0"></div>') + '<span><b>' + (k + 1) + '</b>' + t + '</span></button></li>';
+  }).join('');
+  ovlist.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { closeOv(); go(+b.dataset.i); } });
+
+  document.getElementById('fs').addEventListener('click', () => {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+    } catch (e) {}
+  });
+
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (ov.classList.contains('open')) { if (e.key === 'Escape') closeOv(); return; }
+    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.go) { e.preventDefault(); go(+e.target.dataset.go - 1); return; }
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.target.closest('button'))) { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(N - 1); }
+    else if (k === 'g' || k === 'G') openOv();
+  });
+
+  // mouse wheel / trackpad: move a slide once the current slide has no more vertical room
+  let lock = 0;
+  deck.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const s = slides[cur];
+    const inner = e.target.closest('.dt') || s;
+    const room = e.deltaY > 0 ? inner.scrollHeight - inner.clientHeight - inner.scrollTop > 2 : inner.scrollTop > 2;
+    if (room) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - lock < 650 || Math.abs(e.deltaY) < 8) return;
+    lock = now;
+    go(cur + (e.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  const fromHash = () => { const m = /^#slide-(\d+)$/.exec(location.hash); return m ? +m[1] - 1 : 0; };
+  addEventListener('hashchange', () => go(fromHash()));
+  go(fromHash(), false);
+}
+</script>
+</body>
+</html>
