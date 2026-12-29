@@ -1,9 +1,27 @@
 // node claude-page/build.mjs  ->  claude-out/ (relative paths, no server needed)
 import { build } from "esbuild";
-import { cpSync, rmSync, mkdirSync } from "node:fs";
+import { cpSync, rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 rmSync("claude-out", { recursive: true, force: true }); mkdirSync("claude-out");
-await build({ entryPoints: ["claude-page/entry.tsx"], bundle: true, splitting: true, format: "esm", minify: true, outdir: "claude-out/app", jsx: "automatic",
-  tsconfig: "tsconfig.json", loader: { ".woff2": "file", ".woff": "file" }, assetNames: "fonts/[name]", chunkNames: "c-[hash]", target: "es2022",
-  define: { "process.env.NEXT_PUBLIC_BASE": '"."', "process.env.NODE_ENV": '"production"' } });
+// film frames travel as a few bundles, coarse pass first
+const packs = {}; mkdirSync("claude-out/film");
+for (const [set, step] of [["land", 2], ["port", 3]]) {
+  const count = Math.ceil(340 / step) + 1, order = new Set(), out = [[]];
+  for (const s of [16, 8, 4, 2, 1]) for (let i = 0; i < count; i += s) order.add(i);
+  let size = 0;
+  for (const i of order) {
+    const f = `public/film/${set}/${String(Math.min(i * step, 340)).padStart(4, "0")}.webp`;
+    if (!existsSync(f)) continue;
+    const b = readFileSync(f).toString("base64");
+    if (size + b.length > 1.6e6) { out.push([]); size = 0; }
+    out.at(-1).push([i, b]); size += b.length;
+  }
+  out.forEach((p, k) => writeFileSync(`claude-out/film/${set}-${k}.json`, "[" + p.map((x) => JSON.stringify(x)).join(",\n") + "]"));
+  packs[set] = out.length;
+}
+await build({ entryPoints: ["claude-page/entry.tsx"], bundle: true, format: "esm", minify: true, splitting: false, outdir: "claude-out/app", jsx: "automatic",
+  tsconfig: "tsconfig.json", loader: { ".woff2": "file", ".woff": "file" }, assetNames: "fonts/[name]", chunkNames: "[name]", target: "es2022",
+  define: { "process.env.NEXT_PUBLIC_BASE": '"."', "process.env.NEXT_PUBLIC_PACKS": JSON.stringify(JSON.stringify(packs)), "process.env.NODE_ENV": '"production"' } });
 cpSync("claude-page/index.html", "claude-out/index.html");
-cpSync("public", "claude-out", { recursive: true });
+for (const d of ["people", "products", "stills"]) if (existsSync(`public/${d}`)) cpSync(`public/${d}`, `claude-out/${d}`, { recursive: true });
+for (const f of ["land/0000", "land/0180", "land/0262", "land/0312", "port/0000"]) if (existsSync(`public/film/${f}.webp`)) cpSync(`public/film/${f}.webp`, `claude-out/film/${f}.webp`);
+console.log("packs", packs);

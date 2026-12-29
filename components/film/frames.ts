@@ -7,6 +7,8 @@ import { asset } from "@/lib/asset";
 export type SetName = "land" | "port";
 export type FilmSet = { step: number; last: number };
 export const SETS: Record<SetName, FilmSet> = { land: { step: 2, last: 340 }, port: { step: 3, last: 340 } };
+/** Set only in the private Claude page build: how many bundles of frames each cut was packed into. */
+const PACKS: Partial<Record<SetName, number>> = JSON.parse(process.env.NEXT_PUBLIC_PACKS || "{}");
 const BACK = 7, AHEAD = 9;
 
 export class FrameStream {
@@ -29,7 +31,8 @@ export class FrameStream {
     const seen = new Set<number>();
     this.queue = [];
     for (const s of [16, 8, 4, 2, 1]) for (let i = 0; i < this.count; i += s) if (!seen.has(i)) { seen.add(i); this.queue.push(i); }
-    for (let i = 0; i < 6; i++) void this.pump();
+    const packs = PACKS[name];
+    if (packs) void this.unpack(packs); else for (let i = 0; i < 6; i++) void this.pump();
   }
   /** film-time (0..340) to a fractional index in this set */
   index(t: number) {
@@ -39,6 +42,20 @@ export class FrameStream {
   private url(i: number) {
     const { step, last } = SETS[this.name];
     return asset(`/film/${this.name}/${String(Math.min(i * step, last)).padStart(4, "0")}.webp`);
+  }
+  /** Bundles are packed coarse-first too, so the first one already spans the whole film. */
+  private async unpack(n: number) {
+    for (let k = 0; k < n && !this.dead; k++) for (let tries = 0; tries < 3 && !this.dead; tries++) {
+      try {
+        const r = await fetch(asset(`/film/${this.name}-${k}.json`), { signal: this.abort.signal });
+        if (!r.ok) throw new Error(String(r.status));
+        for (const [i, b64] of (await r.json()) as [number, string][]) {
+          this.blobs[i] = new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], { type: "image/webp" });
+        }
+        this.settled = Math.round(((k + 1) / n) * this.count); this.seek(this.centre);
+        break;
+      } catch { if (!this.dead) await new Promise((s) => setTimeout(s, 700 * (tries + 1))); }
+    }
   }
   private async pump() {
     while (!this.dead && this.queue.length) {
@@ -50,6 +67,7 @@ export class FrameStream {
       for (let tries = 0; tries < 3 && !this.dead; tries++) {
         try {
           const r = await fetch(this.url(i), { signal: this.abort.signal });
+          if (r.status === 404) break; // not in this build: its neighbour is shown
           if (!r.ok) throw new Error(String(r.status));
           this.blobs[i] = await r.blob();
           if (Math.abs(i - this.centre) <= AHEAD || this.bitmaps.size === 0) this.seek(this.centre);
