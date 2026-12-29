@@ -16,7 +16,7 @@ export default function Turntable({ id, alt, drag = false, eager = false }: { id
     imgs.current = Array.from({ length: TURN }, (_, k) => { const m = new Image(); m.src = src(id, k); return m; });
     return () => { imgs.current = []; };
   }, [armed, id]);
-  const show = (k: number) => { const n = ((Math.round(k) % TURN) + TURN) % TURN; if (imgs.current[n]?.complete) setI(n); };
+  const show = (k: number) => { const n = ((Math.round(k) % TURN) + TURN) % TURN; if (imgs.current[n]?.naturalWidth) setI(n); };
   return (
     <div className={`turn${drag ? " drag" : ""}`}
       {...(drag ? { tabIndex: 0, role: "slider", "aria-label": `Turn ${alt}`, "aria-valuemin": 0, "aria-valuemax": 359, "aria-valuenow": Math.round((i / TURN) * 360) } : {})}

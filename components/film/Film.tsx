@@ -51,7 +51,7 @@ export default function Film() {
         // glide to a whole frame: neighbours blend only while moving, and rest is always crisp
         const goal = Math.round(stream.index(film.t)), gap = goal - shown;
         if (Math.abs(gap) > 0.02) { dir = Math.sign(gap); shown += gap * 0.32; dirty = true; } else if (shown !== goal) { shown = goal; dirty = true; }
-        const p = Math.round((stream.loaded / stream.count) * 100);
+        const p = Math.round((stream.settled / stream.count) * 100);
         if (p !== lastPct) { lastPct = p; setPct(p); }
         if (!dirty) return;
         dirty = false; stream.seek(shown, dir);
@@ -67,10 +67,9 @@ export default function Film() {
       gsap.ticker.add(tick);
 
       const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.5, invalidateOnRefresh: true } });
-      let at = 0, prev = 0;
+      let at = 0;
       const time = (f: number) => { let a = 0, p = 0; for (const [q, d] of PACE) { if (f <= q) return a + ((f - p) / (q - p)) * d; a += d; p = q; } return a; };
-      for (const [f, d] of PACE) { tl.to(film, { t: f, duration: d }, at); at += d; prev = f; }
-      void prev;
+      for (const [f, d] of PACE) { tl.to(film, { t: f, duration: d }, at); at += d; }
       tl.to(".film-hint", { autoAlpha: 0, duration: 0.3 }, 0.1);
       gsap.utils.toArray<HTMLElement>(".film-line", el).forEach((n, i) => {
         const a = time(LINES[i].from), b = time(LINES[i].to);

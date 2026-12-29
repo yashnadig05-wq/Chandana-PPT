@@ -18,7 +18,8 @@ export class FrameStream {
   private abort = new AbortController();
   private centre = 0;
   private dead = false;
-  loaded = 0;
+  /** frames fetched or given up on, for the progress line */
+  settled = 0;
 
   constructor(readonly name: SetName, private onChange: () => void) {
     const { step, last } = SETS[name];
@@ -50,11 +51,12 @@ export class FrameStream {
         try {
           const r = await fetch(this.url(i), { signal: this.abort.signal });
           if (!r.ok) throw new Error(String(r.status));
-          this.blobs[i] = await r.blob(); this.loaded++;
+          this.blobs[i] = await r.blob();
           if (Math.abs(i - this.centre) <= AHEAD || this.bitmaps.size === 0) this.seek(this.centre);
           break;
         } catch { if (this.dead) return; await new Promise((s) => setTimeout(s, 500 * (tries + 1))); }
       }
+      this.settled++;
     }
   }
   seek(i: number, dir = 1) {
