@@ -22,6 +22,12 @@ await build({ entryPoints: ["claude-page/entry.tsx"], bundle: true, format: "esm
   tsconfig: "tsconfig.json", loader: { ".woff2": "file", ".woff": "file" }, assetNames: "fonts/[name]", chunkNames: "[name]", target: "es2022",
   define: { "process.env.NEXT_PUBLIC_BASE": '"."', "process.env.NEXT_PUBLIC_PACKS": JSON.stringify(JSON.stringify(packs)), "process.env.NODE_ENV": '"production"' } });
 cpSync("claude-page/index.html", "claude-out/index.html");
-for (const d of ["people", "products", "stills"]) if (existsSync(`public/${d}`)) cpSync(`public/${d}`, `claude-out/${d}`, { recursive: true });
+mkdirSync("claude-out/products");
+for (const id of ["vivaah", "saptapadi", "karya", "sabha", "naam", "deepa", "parivaar", "vanya"]) {
+  const file = (k) => `public/products/${id}-${String(k).padStart(2, "0")}.webp`;
+  cpSync(file(0), `claude-out/products/${id}-00.webp`);
+  writeFileSync(`claude-out/products/${id}.json`, "[" + Array.from({ length: 16 }, (_, k) => JSON.stringify(readFileSync(file(k)).toString("base64"))).join(",\n") + "]");
+}
+for (const d of ["people", "stills"]) if (existsSync(`public/${d}`)) cpSync(`public/${d}`, `claude-out/${d}`, { recursive: true });
 for (const f of ["land/0000", "land/0180", "land/0262", "land/0312", "port/0000"]) if (existsSync(`public/film/${f}.webp`)) cpSync(`public/film/${f}.webp`, `claude-out/film/${f}.webp`);
 console.log("packs", packs);
