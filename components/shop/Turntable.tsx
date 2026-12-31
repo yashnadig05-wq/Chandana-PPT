@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
+import { loadBundle } from "@/lib/bundle";
 import { TURN } from "@/lib/products";
 const src = (id: string, i: number) => asset(`/products/${id}-${String(i).padStart(2, "0")}.webp`);
 
@@ -19,7 +20,7 @@ export default function Turntable({ id, alt, drag = false, eager = false }: { id
     const load = (u: string) => { const m = new Image(); m.src = u; return m; };
     if (!PACKED) { imgs.current = Array.from({ length: TURN }, (_, k) => load(src(id, k))); return () => { imgs.current = []; }; }
     const stop = new AbortController(), urls: string[] = [];
-    fetch(asset(`/products/${id}.json`), { signal: stop.signal }).then((r) => r.json()).then((list: string[]) => {
+    loadBundle<string[]>(`products/${id}`, stop.signal).then((list) => {
       if (stop.signal.aborted) return;
       imgs.current = list.map((b) => { const u = URL.createObjectURL(new Blob([Uint8Array.from(atob(b), (c) => c.charCodeAt(0))], { type: "image/webp" })); urls.push(u); return load(u); });
     }).catch(() => { /* the front view stays */ });

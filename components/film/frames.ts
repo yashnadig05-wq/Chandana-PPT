@@ -4,6 +4,7 @@
  * WINDOW of them exist at once and every evicted bitmap is closed.
  */
 import { asset } from "@/lib/asset";
+import { loadBundle } from "@/lib/bundle";
 export type SetName = "land" | "port";
 export type FilmSet = { step: number; last: number };
 export const SETS: Record<SetName, FilmSet> = { land: { step: 2, last: 340 }, port: { step: 3, last: 340 } };
@@ -47,9 +48,9 @@ export class FrameStream {
   private async unpack(n: number) {
     for (let k = 0; k < n && !this.dead; k++) for (let tries = 0; tries < 3 && !this.dead; tries++) {
       try {
-        const r = await fetch(asset(`/film/${this.name}-${k}.json`), { signal: this.abort.signal });
-        if (!r.ok) throw new Error(String(r.status));
-        for (const [i, b64] of (await r.json()) as [number, string][]) {
+        const frames = await loadBundle<[number, string][]>(`film/${this.name}-${k}`, this.abort.signal);
+        if (this.dead) return;
+        for (const [i, b64] of frames) {
           this.blobs[i] = new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], { type: "image/webp" });
         }
         this.settled = Math.round(((k + 1) / n) * this.count); this.seek(this.centre);

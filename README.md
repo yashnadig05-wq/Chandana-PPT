@@ -12,6 +12,8 @@ npm start          # serve out/
 
 For a sub-path host such as GitHub Pages: `NEXT_PUBLIC_BASE=/Chandana-PPT npm run build`.
 
+`node claude-page/build.mjs --disk` makes a copy in `claude-out/` that opens by double-clicking `index.html`.
+
 ## How it is put together
 
 | Path | What it does |
